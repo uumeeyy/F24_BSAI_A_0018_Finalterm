@@ -1,0 +1,9 @@
+# Query 1: Retrieve all high-priority tickets
+from tickets.models import Ticket
+
+high_priority_tickets = Ticket.objects.filter(priority='High')
+print(high_priority_tickets)
+
+# Query 2: Count tickets belonging to one category (example: 'Network')
+network_ticket_count = Ticket.objects.filter(category__name='Network').count()
+print(network_ticket_count)

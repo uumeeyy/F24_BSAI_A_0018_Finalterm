@@ -1,0 +1,14 @@
+from django.urls import path
+from .views import (
+    TicketListView,
+    TicketDetailView,
+    TicketCreateView,
+    TicketUpdateView,
+)
+
+urlpatterns = [
+    path('', TicketListView.as_view(), name='ticket_list'),
+    path('tickets/new/', TicketCreateView.as_view(), name='ticket_create'),
+    path('tickets/<int:pk>/', TicketDetailView.as_view(), name='ticket_detail'),
+    path('tickets/<int:pk>/edit/', TicketUpdateView.as_view(), name='ticket_edit'),
+]
